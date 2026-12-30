@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Architectural Warm Palette — No dark black/blue AI slop */
+  --color-paper: #F6F3EC;
+  --color-limestone: #EFEAE0;
+  --color-alabaster: #FCFBF8;
+  --color-sand: #E6DFD2;
+  --color-rule: #D8D1C4;
+  --color-rule-strong: #C2B8A6;
+
+  --color-basalt: #1E1D1A;
+  --color-mortar: #4A463F;
+  --color-stone: #736D62;
+  --color-pebble: #9C9589;
+
+  /* Material Pigments */
+  --color-moss: #285643;
+  --color-moss-light: #3E7B62;
+  --color-moss-soft: #E1ECE6;
+  --color-terracotta: #C44A2D;
+  --color-terracotta-deep: #A0381F;
+  --color-terracotta-soft: #F7E5DF;
+  --color-ochre: #C78926;
+  --color-ochre-soft: #F8EED8;
+  --color-slate: #355E6B;
+  --color-slate-soft: #E1ECEF;
+  --color-clay: #8B6448;
+  --color-clay-soft: #EFE6DF;
+  --color-graphite: #4E5457;
+  --color-graphite-soft: #E6E8E8;
+  --color-plum: #7D5363;
+  --color-plum-soft: #F0E6EA;
+
+  /* Typography */
+  --font-serif: var(--font-fraunces), Georgia, Cambria, serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Crisp Architectural Shadows */
+  --shadow-paper: 0 1px 0 rgba(30, 29, 26, 0.04), 0 8px 24px -12px rgba(30, 29, 26, 0.09);
+  --shadow-draft: 4px 4px 0 rgba(30, 29, 26, 0.08);
+  --shadow-draft-hover: 6px 6px 0 rgba(30, 29, 26, 0.12);
+  --shadow-float: 0 18px 40px -18px rgba(30, 29, 26, 0.18), 0 2px 6px rgba(30, 29, 26, 0.05);
+}
+
+:root {
+  color-scheme: light;
+  --background: #F6F3EC;
+  --foreground: #1E1D1A;
+}
+
+* {
+  border-color: #D8D1C4;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F6F3EC;
+  color: #1E1D1A;
+}
+
+body {
+  background-color: #F6F3EC;
+  color: #1E1D1A;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Architectural Drafting Grid Texture */
+.bg-draft-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 29, 26, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 29, 26, 0.038) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-draft-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(30, 29, 26, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 29, 26, 0.032) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(30, 29, 26, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Subtle diagonal architectural hatch */
+.bg-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(30, 29, 26, 0.035) 6px,
+    rgba(30, 29, 26, 0.035) 7px
+  );
+}
+
+.bg-hatch-terracotta {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(196, 74, 45, 0.09) 6px,
+    rgba(196, 74, 45, 0.09) 7px
+  );
+}
+
+/* Tabular figures for measurements & telemetry */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #EFEAE0;
+}
+::-webkit-scrollbar-thumb {
+  background: #C2B8A6;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9C9589;
+}
+
+/* Crisp Architectural Paper Corner Ticks */
+.corner-ticks {
+  position: relative;
+}
+.corner-ticks::before,
+.corner-ticks::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  border-color: #1E1D1A;
+  opacity: 0.25;
+}
+.corner-ticks::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+.corner-ticks::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+/* Keyframe animations for live calibration & ticker */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 34s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scanBeam {
+  0% { top: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+.animate-scan-beam {
+  animation: scanBeam 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-slow-spin {
+  animation: slowSpin 42s linear infinite;
+}
+
+/* Leaflet overrides to harmonize with warm travertine aesthetic */
+.leaflet-container {
+  background: #EFEAE0 !important;
+  font-family: var(--font-dm-sans), system-ui, sans-serif !important;
+  z-index: 1;
+}
+.circuit-osm-tiles {
+  filter: sepia(0.24) saturate(0.58) brightness(1.03) contrast(0.92);
+}
+.leaflet-popup-content-wrapper {
+  background: #FCFBF8 !important;
+  color: #1E1D1A !important;
+  border: 1px solid #D8D1C4 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 30px -12px rgba(30, 29, 26, 0.22) !important;
+}
+.leaflet-popup-tip {
+  background: #FCFBF8 !important;
+  border-left: 1px solid #D8D1C4;
+  border-top: 1px solid #D8D1C4;
+}
+.leaflet-control-zoom a {
+  background: #FCFBF8 !important;
+  color: #1E1D1A !important;
+  border-color: #D8D1C4 !important;
+}
+.leaflet-control-zoom a:hover {
+  background: #EFEAE0 !important;
+}
+.leaflet-control-attribution {
+  background: rgba(246, 243, 236, 0.85) !important;
+  color: #736D62 !important;
+  font-size: 10px !important;
+}
