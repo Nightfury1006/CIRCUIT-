@@ -130,21 +130,21 @@ export default function MarketplacePage() {
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg border border-rule-strong bg-limestone p-1 shrink-0">
+        <div className="inline-flex rounded-[3px] border border-rule-strong bg-limestone p-1 shrink-0">
           {(["matches", "listings"] as const).map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setTab(t)}
               className={cn(
-                "relative rounded-md px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                "relative rounded-[2px] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] font-medium transition-colors cursor-pointer",
                 tab === t ? "text-alabaster" : "text-mortar hover:text-basalt"
               )}
             >
               {tab === t && (
                 <motion.span
                   layoutId="market-tab-bg"
-                  className="absolute inset-0 rounded-md bg-basalt"
+                  className="absolute inset-0 rounded-[2px] bg-basalt"
                   transition={{ type: "spring", stiffness: 360, damping: 30 }}
                 />
               )}
@@ -177,7 +177,7 @@ export default function MarketplacePage() {
           type="button"
           onClick={() => setMaterialFilter("all")}
           className={cn(
-            "rounded-full border px-3 py-1 text-xs font-medium cursor-pointer transition-colors",
+            "rounded-[2px] border px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.06em] font-medium cursor-pointer transition-colors",
             materialFilter === "all"
               ? "border-basalt bg-basalt text-alabaster"
               : "border-rule bg-alabaster text-mortar hover:bg-limestone"
@@ -191,16 +191,16 @@ export default function MarketplacePage() {
             type="button"
             onClick={() => setMaterialFilter(m.id)}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors",
+              "inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-1 font-mono text-[10.5px] font-medium cursor-pointer transition-colors",
               materialFilter === m.id
                 ? "border-basalt bg-basalt text-alabaster"
                 : "border-rule bg-alabaster text-mortar hover:bg-limestone"
             )}
           >
             <span
-              className="h-2 w-2 rounded-full"
+              className="h-2 w-2 rounded-[1px]"
               style={{
-                backgroundColor: materialFilter === m.id ? "#FCFBF8" : m.color,
+                backgroundColor: materialFilter === m.id ? "var(--c-alabaster)" : m.color,
               }}
             />
             {m.shortLabel}
@@ -514,7 +514,7 @@ export default function MarketplacePage() {
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              className="w-full max-w-lg rounded-2xl border border-rule-strong bg-alabaster p-6 shadow-[var(--shadow-float)]"
+              className="w-full max-w-lg rounded-[4px] border border-rule-strong bg-alabaster p-6 shadow-[var(--shadow-float)]"
             >
               <div className="flex items-start justify-between gap-3 pb-4 border-b border-rule">
                 <div>

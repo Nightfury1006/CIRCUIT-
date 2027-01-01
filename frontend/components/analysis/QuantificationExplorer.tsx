@@ -47,7 +47,7 @@ export function QuantificationExplorer({ compact = false }: { compact?: boolean 
   const meta = MATERIAL_CATALOG[material];
 
   return (
-    <div className="rounded-2xl border border-rule bg-alabaster p-6 sm:p-8 shadow-[var(--shadow-paper)]">
+    <div className="rounded-[3px] border border-rule bg-alabaster p-5 sm:p-7">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Simple Controls */}
         <div className="lg:col-span-7 space-y-6">
@@ -63,15 +63,15 @@ export function QuantificationExplorer({ compact = false }: { compact?: boolean 
                     type="button"
                     onClick={() => setMaterial(m.id)}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer",
+                      "inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 font-mono text-[11px] font-medium transition-all cursor-pointer",
                       active
                         ? "border-basalt bg-basalt text-alabaster"
                         : "border-rule bg-paper text-mortar hover:border-rule-strong"
                     )}
                   >
                     <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: active ? "#FCFBF8" : m.color }}
+                      className="h-2 w-2 rounded-[1px]"
+                      style={{ backgroundColor: active ? "var(--c-alabaster)" : m.color }}
                     />
                     {m.shortLabel}
                   </button>
@@ -148,8 +148,8 @@ export function QuantificationExplorer({ compact = false }: { compact?: boolean 
             <svg width="210" height="100" viewBox="0 0 240 110" fill="none">
               <polygon
                 points="120,100 32,76 120,52 208,76"
-                fill="#E6DFD2"
-                fillOpacity="0.6"
+                fill="var(--c-sand)"
+                fillOpacity="0.85"
               />
               <motion.polygon
                 animate={{
@@ -166,8 +166,7 @@ export function QuantificationExplorer({ compact = false }: { compact?: boolean 
             <div>
               <div className="text-xs text-stone">Est. weight</div>
               <div
-                className="font-serif text-3xl sm:text-4xl font-semibold tabular-nums mt-0.5"
-                style={{ color: meta.color }}
+                className="font-serif text-3xl sm:text-4xl font-semibold tabular-nums mt-0.5 text-basalt"
               >
                 {result.massTonnes.toFixed(1)}{" "}
                 <span className="text-base font-sans font-normal text-stone">t</span>

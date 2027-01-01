@@ -17,7 +17,7 @@ export function CircuitLogo({
   subtitle = false,
   size = "md",
 }: CircuitLogoProps) {
-  const iconSize = size === "sm" ? 28 : size === "lg" ? 42 : 34;
+  const iconSize = size === "sm" ? 30 : size === "lg" ? 42 : 34;
 
   return (
     <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
@@ -31,59 +31,51 @@ export function CircuitLogo({
         transition={{ type: "spring", stiffness: 220, damping: 20 }}
         className="shrink-0"
       >
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#123B35" />
+            <stop offset="100%" stopColor="#17243A" />
+          </linearGradient>
+        </defs>
         <rect
-          x="1.5"
-          y="1.5"
-          width="37"
-          height="37"
+          x="1"
+          y="1"
+          width="38"
+          height="38"
           rx="10"
-          fill="#FCFBF8"
-          stroke="#1E1D1A"
-          strokeWidth="1.5"
+          fill="url(#logoGrad)"
+          stroke="#20B486"
+          strokeOpacity="0.55"
+          strokeWidth="1.2"
         />
-        {/* Outer circular reuse arc — Moss */}
         <path
-          d="M20 7.5C26.9036 7.5 32.5 13.0964 32.5 20C32.5 23.62 30.96 26.88 28.5 29.16"
-          stroke="#285643"
-          strokeWidth="2.6"
+          d="M20 8C26.6274 8 32 13.3726 32 20C32 23.5 30.5 26.65 28.1 28.85"
+          stroke="#20B486"
+          strokeWidth="2.8"
           strokeLinecap="round"
         />
-        {/* Return brick arc — Terracotta */}
         <path
-          d="M20 32.5C13.0964 32.5 7.5 26.9036 7.5 20C7.5 16.38 9.04 13.12 11.5 10.84"
-          stroke="#C44A2D"
-          strokeWidth="2.6"
+          d="M20 32C13.3726 32 8 26.6274 8 20C8 16.5 9.5 13.35 11.9 11.15"
+          stroke="#C8F169"
+          strokeWidth="2.8"
           strokeLinecap="round"
         />
-        {/* Calibration reticle cube in center */}
-        <rect
-          x="15.5"
-          y="15.5"
-          width="9"
-          height="9"
-          rx="1.5"
-          stroke="#1E1D1A"
-          strokeWidth="1.5"
-          transform="rotate(45 20 20)"
-        />
-        <circle cx="20" cy="20" r="2" fill="#C78926" />
-        {/* Tiny directional nodes */}
-        <circle cx="28.5" cy="29.16" r="1.8" fill="#285643" />
-        <circle cx="11.5" cy="10.84" r="1.8" fill="#C44A2D" />
+        <circle cx="20" cy="20" r="4.2" fill="#8BE0C1" fillOpacity="0.22" stroke="#8BE0C1" strokeWidth="1.4" />
+        <circle cx="20" cy="20" r="1.8" fill="#C8F169" />
       </motion.svg>
       {showWordmark && (
         <div className="leading-none">
           <span
             className={cn(
-              "font-serif font-semibold tracking-[-0.03em] text-basalt block",
-              size === "sm" ? "text-lg" : size === "lg" ? "text-2xl" : "text-xl"
+              "font-display font-bold tracking-[-0.03em] text-basalt block",
+              size === "sm" ? "text-[17px]" : size === "lg" ? "text-2xl" : "text-[19px]"
             )}
           >
             CIRCUIT
           </span>
           {subtitle && (
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-stone block mt-0.5">
-              Material Intelligence
+            <span className="font-mono text-[8.5px] uppercase tracking-[0.2em] text-moss block mt-0.5">
+              Circular C&amp;D
             </span>
           )}
         </div>

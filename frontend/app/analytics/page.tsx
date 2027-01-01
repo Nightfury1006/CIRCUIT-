@@ -169,31 +169,32 @@ export default function ImpactAnalyticsPage() {
                 data={impact?.monthlySeries ?? []}
                 margin={{ top: 6, right: 8, left: -16, bottom: 0 }}
               >
-                <CartesianGrid strokeDasharray="3 4" stroke="#E0D9CC" vertical={false} />
+                <CartesianGrid strokeDasharray="3 4" stroke="var(--c-rule)" vertical={false} />
                 <XAxis
                   dataKey="month"
-                  tick={{ fill: "#736D62", fontSize: 11, fontFamily: "var(--font-jetbrains-mono)" }}
-                  axisLine={{ stroke: "#D8D1C4" }}
+                  tick={{ fill: "var(--c-stone)", fontSize: 11, fontFamily: "var(--font-jetbrains-mono)" }}
+                  axisLine={{ stroke: "var(--c-rule)" }}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fill: "#736D62", fontSize: 11, fontFamily: "var(--font-jetbrains-mono)" }}
+                  tick={{ fill: "var(--c-stone)", fontSize: 11, fontFamily: "var(--font-jetbrains-mono)" }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#FCFBF8",
-                    border: "1px solid #C2B8A6",
-                    borderRadius: "10px",
+                    backgroundColor: "var(--c-alabaster)",
+                    border: "1px solid var(--c-rule-strong)",
+                    borderRadius: "3px",
                     fontFamily: "var(--font-jetbrains-mono)",
                     fontSize: "11px",
+                    color: "var(--c-basalt)",
                   }}
                 />
                 <Legend wrapperStyle={{ fontSize: "11px", fontFamily: "var(--font-jetbrains-mono)" }} />
-                <Bar dataKey="confirmedReused" name="Confirmed Reused" stackId="a" fill="#285643" radius={[0, 0, 0, 0]} />
-                <Bar dataKey="confirmedRecycled" name="Confirmed Recycled" stackId="a" fill="#355E6B" />
-                <Bar dataKey="estimatedPotential" name="Est. Potential" stackId="a" fill="#C78926" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="confirmedReused" name="Confirmed Reused" stackId="a" fill="#1F4D3A" />
+                <Bar dataKey="confirmedRecycled" name="Confirmed Recycled" stackId="a" fill="#335562" />
+                <Bar dataKey="estimatedPotential" name="Est. Potential" stackId="a" fill="#A9721D" radius={[2, 2, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -213,10 +214,10 @@ export default function ImpactAnalyticsPage() {
                 layout="vertical"
                 margin={{ top: 0, right: 16, left: 10, bottom: 0 }}
               >
-                <CartesianGrid strokeDasharray="3 4" stroke="#E0D9CC" horizontal={false} />
+                <CartesianGrid strokeDasharray="3 4" stroke="var(--c-rule)" horizontal={false} />
                 <XAxis
                   type="number"
-                  tick={{ fill: "#736D62", fontSize: 10.5, fontFamily: "var(--font-jetbrains-mono)" }}
+                  tick={{ fill: "var(--c-stone)", fontSize: 10.5, fontFamily: "var(--font-jetbrains-mono)" }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -224,20 +225,21 @@ export default function ImpactAnalyticsPage() {
                   dataKey="label"
                   type="category"
                   width={70}
-                  tick={{ fill: "#4A463F", fontSize: 11 }}
+                  tick={{ fill: "var(--c-mortar)", fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#FCFBF8",
-                    border: "1px solid #C2B8A6",
-                    borderRadius: "10px",
+                    backgroundColor: "var(--c-alabaster)",
+                    border: "1px solid var(--c-rule-strong)",
+                    borderRadius: "3px",
                     fontFamily: "var(--font-jetbrains-mono)",
                     fontSize: "11px",
+                    color: "var(--c-basalt)",
                   }}
                 />
-                <Bar dataKey="co2eSavedTonnes" name="t CO₂e Saved" radius={[0, 5, 5, 0]} barSize={16}>
+                <Bar dataKey="co2eSavedTonnes" name="t CO₂e Saved" radius={[0, 2, 2, 0]} barSize={16}>
                   {(impact?.byMaterial ?? []).map((entry) => (
                     <Cell key={entry.materialClass} fill={entry.color} />
                   ))}

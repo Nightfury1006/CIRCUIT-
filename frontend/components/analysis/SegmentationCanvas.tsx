@@ -48,7 +48,7 @@ export function SegmentationCanvas({
   const isRangePole = analysis.calibrationMethod === "known_dimension";
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-rule-strong bg-sand select-none shadow-[var(--shadow-paper)]">
+    <div className="relative overflow-hidden rounded-[3px] border border-rule-strong bg-sand select-none">
       {/* Subtle top viewport frame strip */}
       {!compact && (
         <div className="flex items-center justify-between border-b border-rule bg-alabaster px-4 py-2 text-xs">
@@ -228,10 +228,10 @@ export function SegmentationCanvas({
                 transition={{ duration: 0.2 }}
                 style={{ left: `${cx}%`, top: `${cy}%` }}
                 className={cn(
-                  "absolute z-20 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-md border bg-[#FCFBF8] px-2.5 py-1 shadow-[0_8px_20px_-6px_rgba(30,29,26,0.42)] transition-shadow text-left",
+                  "absolute z-20 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-[2px] border bg-alabaster px-2 py-1 shadow-[var(--shadow-paper)] transition-shadow text-left",
                   isActive
-                    ? "border-basalt ring-2 ring-basalt/35"
-                    : "border-rule-strong/90"
+                    ? "border-basalt ring-1 ring-basalt/50"
+                    : "border-rule-strong"
                 )}
               >
                 <div className="flex items-center gap-1.5 whitespace-nowrap">
@@ -268,7 +268,7 @@ export function SegmentationCanvas({
               left: isCheckerboard ? "30%" : "50%",
               top: isCheckerboard ? "92%" : "89.5%",
             }}
-            className="pointer-events-none absolute z-20 -translate-x-1/2 rounded-full border border-ochre/60 bg-alabaster/95 px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#8C5E12] shadow-sm whitespace-nowrap"
+            className="pointer-events-none absolute z-20 -translate-x-1/2 rounded-[2px] border border-ochre/60 bg-alabaster/95 px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ochre-text shadow-sm whitespace-nowrap"
           >
             {isCheckerboard
               ? "REF: 60×60 CM MARKER · 14.2 px/cm"
@@ -317,15 +317,15 @@ export function ClassOverridePicker({
             type="button"
             onClick={() => onChange(m.id)}
             className={cn(
-              "flex items-center gap-1.5 rounded-md border px-2 py-1.5 text-[11px] font-medium transition-all cursor-pointer",
+              "flex items-center gap-1.5 rounded-[2px] border px-2 py-1.5 text-[11px] font-medium transition-all cursor-pointer",
               active
                 ? "border-basalt bg-basalt text-alabaster"
                 : "border-rule bg-alabaster text-mortar hover:bg-limestone"
             )}
           >
             <span
-              className="h-2 w-2 rounded-full shrink-0"
-              style={{ backgroundColor: active ? "#FCFBF8" : m.color }}
+              className="h-2 w-2 rounded-[1px] shrink-0"
+              style={{ backgroundColor: active ? "var(--c-alabaster)" : m.color }}
             />
             <span className="truncate">{m.shortLabel}</span>
           </button>

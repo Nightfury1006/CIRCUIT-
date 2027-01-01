@@ -79,7 +79,7 @@ export default function RegisterPage() {
             >
               <option value="construction_site">Construction Site / Demolition Contractor</option>
               <option value="recycler">Recycling Facility / Material Processor</option>
-              <option value="project_owner">Project Owner / Urban Developer</option>
+              <option value="project_owner">Buyer (Reusable &amp; Recycled Materials)</option>
             </select>
           </div>
           <div>

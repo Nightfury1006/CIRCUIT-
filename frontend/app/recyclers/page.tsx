@@ -81,7 +81,7 @@ export default function RecyclersPage() {
             type="button"
             onClick={() => setMatFilter("all")}
             className={cn(
-              "rounded-full border px-3 py-1 text-xs font-medium cursor-pointer transition-colors",
+              "rounded-[2px] border px-3 py-1 text-xs font-mono cursor-pointer transition-colors",
               matFilter === "all"
                 ? "border-basalt bg-basalt text-alabaster"
                 : "border-rule bg-alabaster text-mortar hover:bg-limestone"
@@ -95,7 +95,7 @@ export default function RecyclersPage() {
               type="button"
               onClick={() => setMatFilter(m.id)}
               className={cn(
-                "rounded-full border px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors",
+                "rounded-[2px] border px-2.5 py-1 text-xs font-mono cursor-pointer transition-colors",
                 matFilter === m.id
                   ? "border-basalt bg-basalt text-alabaster"
                   : "border-rule bg-alabaster text-mortar hover:bg-limestone"

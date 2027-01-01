@@ -1,173 +1,298 @@
 @import "tailwindcss";
 
-@theme inline {
-  /* Architectural Warm Palette — No dark black/blue AI slop */
-  --color-paper: #F6F3EC;
-  --color-limestone: #EFEAE0;
-  --color-alabaster: #FCFBF8;
-  --color-sand: #E6DFD2;
-  --color-rule: #D8D1C4;
-  --color-rule-strong: #C2B8A6;
+@custom-variant dark (&:where(.dark, .dark *));
 
-  --color-basalt: #1E1D1A;
-  --color-mortar: #4A463F;
-  --color-stone: #736D62;
-  --color-pebble: #9C9589;
-
-  /* Material Pigments */
-  --color-moss: #285643;
-  --color-moss-light: #3E7B62;
-  --color-moss-soft: #E1ECE6;
-  --color-terracotta: #C44A2D;
-  --color-terracotta-deep: #A0381F;
-  --color-terracotta-soft: #F7E5DF;
-  --color-ochre: #C78926;
-  --color-ochre-soft: #F8EED8;
-  --color-slate: #355E6B;
-  --color-slate-soft: #E1ECEF;
-  --color-clay: #8B6448;
-  --color-clay-soft: #EFE6DF;
-  --color-graphite: #4E5457;
-  --color-graphite-soft: #E6E8E8;
-  --color-plum: #7D5363;
-  --color-plum-soft: #F0E6EA;
-
-  /* Typography */
-  --font-serif: var(--font-fraunces), Georgia, Cambria, serif;
-  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-
-  /* Crisp Architectural Shadows */
-  --shadow-paper: 0 1px 0 rgba(30, 29, 26, 0.04), 0 8px 24px -12px rgba(30, 29, 26, 0.09);
-  --shadow-draft: 4px 4px 0 rgba(30, 29, 26, 0.08);
-  --shadow-draft-hover: 6px 6px 0 rgba(30, 29, 26, 0.12);
-  --shadow-float: 0 18px 40px -18px rgba(30, 29, 26, 0.18), 0 2px 6px rgba(30, 29, 26, 0.05);
-}
+/* =====================================================================
+   CIRCUIT — WARM IVORY & DEEP TEAL DESIGN SYSTEM
+   Professional environmental technology identity.
+   Light: Warm Ivory, Deep Teal, Sage Green, Terracotta, Clear Blue, Solar Gold.
+   Dark: Midnight Teal, Deep Slate, Muted Teal, Soft Mint, Warm Sand.
+   ===================================================================== */
 
 :root {
   color-scheme: light;
-  --background: #F6F3EC;
-  --foreground: #1E1D1A;
+
+  /* Light Theme — Warm Ivory & Sage */
+  --c-paper: #F2F0E9;        /* Warm Ivory main background */
+  --c-limestone: #E7EBE4;    /* Soft Sage-Ivory recessed surface */
+  --c-alabaster: #FBFAF6;    /* Elevated light card */
+  --c-sand: #DDE4DC;         /* Tracks, chips, hover surfaces */
+  --c-rule: #CDD6CE;         /* Subtle border */
+  --c-rule-strong: #AAB8AD;  /* Emphasized border */
+
+  /* Ink */
+  --c-basalt: #273432;       /* Soft Charcoal primary text */
+  --c-mortar: #425350;       /* Body copy */
+  --c-stone: #5D6F6B;        /* Supporting text */
+  --c-pebble: #80908C;       /* Subtle captions */
+  --c-on-solid: #F7F6F2;
+
+  /* Brand & Accents */
+  --c-forest: #183C3A;       /* Deep Teal */
+  --c-moss: #183C3A;         /* Deep Teal primary accent */
+  --c-moss-solid: #183C3A;   /* Deep Teal solid button */
+  --c-moss-light: #235350;
+  --c-moss-soft: #D5E7DC;    /* Sage Green secondary surface */
+
+  --c-emerald: #2A7D68;      /* Balanced Teal-Green */
+  --c-mint: #7DD6B2;         /* Soft Mint highlight */
+  --c-lime: #E8C95B;         /* Solar Gold accent */
+  --c-lime-ink: #183C3A;
+
+  --c-terracotta: #C47A3C;   /* Terracotta readable on light */
+  --c-terracotta-solid: #C27131;
+  --c-terracotta-deep: #9B531B;
+  --c-terracotta-soft: #F7E8D8; /* Warm terracotta wash */
+
+  --c-ochre: #C99F24;        /* Solar Gold darkened for text */
+  --c-ochre-soft: #F8F0D2;
+  --c-ochre-text: #7A5E08;
+
+  --c-slate: #4368C8;        /* Clear Blue readable */
+  --c-slate-soft: #E3EBFB;
+  --c-blue: #6D8FE8;         /* Clear Blue accent */
+
+  --c-clay: #8B5E3C;
+  --c-clay-soft: #F0E6DC;
+  --c-olive: #566E43;
+  --c-olive-soft: #E4ECDD;
+  --c-graphite: #4E5E5B;
+  --c-graphite-soft: #E4E8E7;
+  --c-plum: #7D536B;
+  --c-plum-soft: #EFE5EB;
+
+  /* Refined Shadows & Soft Glows */
+  --shadow-paper: 0 2px 6px rgba(24, 60, 58, 0.04), 0 12px 28px -18px rgba(24, 60, 58, 0.14);
+  --shadow-draft: 0 10px 26px -12px rgba(24, 60, 58, 0.18);
+  --shadow-draft-hover: 0 16px 34px -14px rgba(24, 60, 58, 0.24);
+  --shadow-float: 0 24px 56px -20px rgba(24, 60, 58, 0.26), 0 2px 8px rgba(24, 60, 58, 0.08);
+  --shadow-glow: 0 8px 26px -6px rgba(24, 60, 58, 0.28);
+
+  --grid-line: rgba(24, 60, 58, 0.042);
+  --hatch-line: rgba(24, 60, 58, 0.04);
+  --scrollbar-track: #E7EBE4;
+  --scrollbar-thumb: #AAB8AD;
+  --scrollbar-hover: #80908C;
+  --osm-filter: sepia(0.1) saturate(0.75) brightness(1.02) contrast(0.96);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Dark Theme — Midnight Teal & Deep Slate (no pure black, no neon) */
+  --c-paper: #102522;        /* Midnight Teal canvas */
+  --c-limestone: #152D29;    /* Recessed navigation rail */
+  --c-alabaster: #1C292D;    /* Deep Slate elevated card */
+  --c-sand: #29433F;         /* Muted Teal hover / chips */
+  --c-rule: #2D4744;         /* Refined border */
+  --c-rule-strong: #3E605B;  /* Strong border */
+
+  /* Ink */
+  --c-basalt: #E8ECE8;       /* Muted White primary ink */
+  --c-mortar: #C3CFCB;       /* Comfortable body text */
+  --c-stone: #96ABA5;        /* Supporting text */
+  --c-pebble: #6A807A;       /* Subtle metadata */
+  --c-on-solid: #102522;
+
+  /* Accents */
+  --c-forest: #29433F;       /* Muted Teal */
+  --c-moss: #7DD6B2;         /* Soft Mint primary accent */
+  --c-moss-solid: #7DD6B2;   /* Soft Mint solid button */
+  --c-moss-light: #96E0C2;
+  --c-moss-soft: #1E3934;    /* Muted Teal soft fill */
+
+  --c-emerald: #7DD6B2;
+  --c-mint: #7DD6B2;
+  --c-lime: #E8C95B;         /* Solar Gold */
+  --c-lime-ink: #102522;
+
+  --c-terracotta: #E8A66A;   /* Terracotta */
+  --c-terracotta-solid: #D98F4C;
+  --c-terracotta-deep: #F2BD8A;
+  --c-terracotta-soft: #362C22;
+
+  --c-ochre: #E8C95B;        /* Solar Gold */
+  --c-ochre-soft: #332E1C;
+  --c-ochre-text: #F0DA85;
+
+  --c-slate: #8AA8F2;        /* Clear Blue lightened */
+  --c-slate-soft: #1D2B42;
+  --c-blue: #6D8FE8;
+
+  --c-clay: #D9C8A7;         /* Warm Sand */
+  --c-clay-soft: #2E2B23;
+  --c-olive: #A6C68E;
+  --c-olive-soft: #203126;
+  --c-graphite: #9FB0AC;
+  --c-graphite-soft: #213032;
+  --c-plum: #CAA1B8;
+  --c-plum-soft: #2F262E;
+
+  --shadow-paper: 0 2px 6px rgba(0, 0, 0, 0.2), 0 14px 30px -18px rgba(0, 0, 0, 0.45);
+  --shadow-draft: 0 12px 28px -12px rgba(0, 0, 0, 0.5);
+  --shadow-draft-hover: 0 18px 36px -14px rgba(125, 214, 178, 0.16);
+  --shadow-float: 0 28px 60px -20px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(125, 214, 178, 0.12);
+  --shadow-glow: 0 8px 28px -6px rgba(125, 214, 178, 0.25);
+
+  --grid-line: rgba(125, 214, 178, 0.045);
+  --hatch-line: rgba(217, 200, 167, 0.045);
+  --scrollbar-track: #102522;
+  --scrollbar-thumb: #2D4744;
+  --scrollbar-hover: #3E605B;
+  --osm-filter: invert(0.9) hue-rotate(175deg) saturate(0.5) brightness(0.9) contrast(0.95);
+}
+
+@theme inline {
+  --color-paper: var(--c-paper);
+  --color-limestone: var(--c-limestone);
+  --color-alabaster: var(--c-alabaster);
+  --color-sand: var(--c-sand);
+  --color-rule: var(--c-rule);
+  --color-rule-strong: var(--c-rule-strong);
+
+  --color-basalt: var(--c-basalt);
+  --color-mortar: var(--c-mortar);
+  --color-stone: var(--c-stone);
+  --color-pebble: var(--c-pebble);
+  --color-on-solid: var(--c-on-solid);
+
+  --color-forest: var(--c-forest);
+  --color-moss: var(--c-moss);
+  --color-moss-solid: var(--c-moss-solid);
+  --color-moss-light: var(--c-moss-light);
+  --color-moss-soft: var(--c-moss-soft);
+  --color-emerald: var(--c-emerald);
+  --color-mint: var(--c-mint);
+  --color-lime: var(--c-lime);
+  --color-lime-ink: var(--c-lime-ink);
+  --color-blue: var(--c-blue);
+
+  --color-terracotta: var(--c-terracotta);
+  --color-terracotta-solid: var(--c-terracotta-solid);
+  --color-terracotta-deep: var(--c-terracotta-deep);
+  --color-terracotta-soft: var(--c-terracotta-soft);
+
+  --color-ochre: var(--c-ochre);
+  --color-ochre-soft: var(--c-ochre-soft);
+  --color-ochre-text: var(--c-ochre-text);
+  --color-slate: var(--c-slate);
+  --color-slate-soft: var(--c-slate-soft);
+  --color-clay: var(--c-clay);
+  --color-clay-soft: var(--c-clay-soft);
+  --color-olive: var(--c-olive);
+  --color-olive-soft: var(--c-olive-soft);
+  --color-graphite: var(--c-graphite);
+  --color-graphite-soft: var(--c-graphite-soft);
+  --color-plum: var(--c-plum);
+  --color-plum-soft: var(--c-plum-soft);
+
+  /* Formal, readable typography: Manrope + Inter */
+  --font-serif: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-manrope), system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-paper: var(--shadow-paper);
+  --shadow-draft: var(--shadow-draft);
+  --shadow-draft-hover: var(--shadow-draft-hover);
+  --shadow-float: var(--shadow-float);
+  --shadow-glow: var(--shadow-glow);
 }
 
 * {
-  border-color: #D8D1C4;
+  border-color: var(--c-rule);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #F6F3EC;
-  color: #1E1D1A;
+  background-color: var(--c-paper);
+  color: var(--c-basalt);
 }
 
 body {
-  background-color: #F6F3EC;
-  color: #1E1D1A;
-  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  background-color: var(--c-paper);
+  color: var(--c-basalt);
+  font-family: var(--font-inter), var(--font-manrope), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  transition: background-color 240ms ease, color 240ms ease;
 }
 
-/* Architectural Drafting Grid Texture */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition-property: background-color, border-color, color, fill, stroke !important;
+  transition-duration: 240ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
 .bg-draft-grid {
   background-image:
-    linear-gradient(to right, rgba(30, 29, 26, 0.038) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 29, 26, 0.038) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
 .bg-draft-grid-fine {
   background-image:
-    linear-gradient(to right, rgba(30, 29, 26, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 29, 26, 0.032) 1px, transparent 1px);
-  background-size: 20px 20px;
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
-.bg-dot-matrix {
-  background-image: radial-gradient(rgba(30, 29, 26, 0.09) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-/* Subtle diagonal architectural hatch */
-.bg-hatch {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 6px,
-    rgba(30, 29, 26, 0.035) 6px,
-    rgba(30, 29, 26, 0.035) 7px
-  );
-}
-
-.bg-hatch-terracotta {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 6px,
-    rgba(196, 74, 45, 0.09) 6px,
-    rgba(196, 74, 45, 0.09) 7px
-  );
-}
-
-/* Tabular figures for measurements & telemetry */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle custom scrollbars */
+/* Soft animated gradient surface for subtle hero & banner depth */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient-soft {
+  background-size: 200% 200%;
+  animation: gradientShift 14s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient-soft,
+  .animate-dash-flow,
+  .animate-slow-spin,
+  .animate-scan-beam {
+    animation: none !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #EFEAE0;
+  background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #C2B8A6;
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9C9589;
+  background: var(--scrollbar-hover);
 }
 
-/* Crisp Architectural Paper Corner Ticks */
-.corner-ticks {
-  position: relative;
+input[type="range"] {
+  accent-color: #183C3A;
 }
-.corner-ticks::before,
-.corner-ticks::after {
-  content: "";
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  pointer-events: none;
-  border-color: #1E1D1A;
-  opacity: 0.25;
-}
-.corner-ticks::before {
-  top: -1px;
-  left: -1px;
-  border-top: 1.5px solid;
-  border-left: 1.5px solid;
-}
-.corner-ticks::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 1.5px solid;
-  border-right: 1.5px solid;
+.dark input[type="range"] {
+  accent-color: #7DD6B2;
 }
 
-/* Keyframe animations for live calibration & ticker */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+@keyframes dashFlow {
+  0% { stroke-dashoffset: 48; }
+  100% { stroke-dashoffset: 0; }
 }
-.animate-marquee {
-  animation: marquee 34s linear infinite;
-}
-.animate-marquee:hover {
-  animation-play-state: paused;
+.animate-dash-flow {
+  animation: dashFlow 1.8s linear infinite;
 }
 
 @keyframes scanBeam {
@@ -177,7 +302,7 @@ body {
   100% { top: 100%; opacity: 0; }
 }
 .animate-scan-beam {
-  animation: scanBeam 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation: scanBeam 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 @keyframes slowSpin {
@@ -185,40 +310,44 @@ body {
   to { transform: rotate(360deg); }
 }
 .animate-slow-spin {
-  animation: slowSpin 42s linear infinite;
+  animation: slowSpin 48s linear infinite;
 }
 
-/* Leaflet overrides to harmonize with warm travertine aesthetic */
+/* Leaflet map harmonized with Ivory & Deep Teal themes */
 .leaflet-container {
-  background: #EFEAE0 !important;
-  font-family: var(--font-dm-sans), system-ui, sans-serif !important;
+  background: var(--c-limestone) !important;
+  font-family: var(--font-inter), system-ui, sans-serif !important;
   z-index: 1;
 }
 .circuit-osm-tiles {
-  filter: sepia(0.24) saturate(0.58) brightness(1.03) contrast(0.92);
+  filter: var(--osm-filter);
 }
 .leaflet-popup-content-wrapper {
-  background: #FCFBF8 !important;
-  color: #1E1D1A !important;
-  border: 1px solid #D8D1C4 !important;
-  border-radius: 10px !important;
-  box-shadow: 0 12px 30px -12px rgba(30, 29, 26, 0.22) !important;
+  background: var(--c-alabaster) !important;
+  color: var(--c-basalt) !important;
+  border: 1px solid var(--c-rule-strong) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-float) !important;
 }
 .leaflet-popup-tip {
-  background: #FCFBF8 !important;
-  border-left: 1px solid #D8D1C4;
-  border-top: 1px solid #D8D1C4;
+  background: var(--c-alabaster) !important;
+  border-left: 1px solid var(--c-rule-strong);
+  border-top: 1px solid var(--c-rule-strong);
 }
 .leaflet-control-zoom a {
-  background: #FCFBF8 !important;
-  color: #1E1D1A !important;
-  border-color: #D8D1C4 !important;
+  background: var(--c-alabaster) !important;
+  color: var(--c-basalt) !important;
+  border-color: var(--c-rule) !important;
 }
 .leaflet-control-zoom a:hover {
-  background: #EFEAE0 !important;
+  background: var(--c-limestone) !important;
 }
 .leaflet-control-attribution {
-  background: rgba(246, 243, 236, 0.85) !important;
-  color: #736D62 !important;
+  background: var(--c-paper) !important;
+  color: var(--c-stone) !important;
   font-size: 10px !important;
+  opacity: 0.9;
+}
+.leaflet-control-attribution a {
+  color: var(--c-moss) !important;
 }

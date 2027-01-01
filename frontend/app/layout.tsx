@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Fraunces, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Manrope, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
 import { Providers } from "@/components/layout/Providers";
 
-const fraunces = Fraunces({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-manrope",
   display: "swap",
-  axes: ["SOFT", "WONK", "opsz"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const dmSans = DM_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -24,10 +24,22 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CIRCUIT — Circular Construction Waste Intelligence",
+  title: "CIRCUIT — Building a Circular Future",
   description:
-    "AI-powered YOLO segmentation, reference-based material quantification, geospatial circular matching, and verifiable CO2e impact accounting for construction and demolition waste.",
+    "Circular Construction & Demolition Waste Management Platform connecting Indian construction sites, recyclers, and buyers.",
 };
+
+// Default to warm ivory light theme on first visit; persist user choice
+const THEME_INIT_SCRIPT = `
+(function(){
+  try {
+    var saved = localStorage.getItem('circuit-theme');
+    var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+    if (theme === 'dark') document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -37,9 +49,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+      className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-paper text-basalt font-sans antialiased selection:bg-moss/20 selection:text-basalt">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-screen bg-paper text-basalt font-sans antialiased selection:bg-moss-soft selection:text-basalt">
         <Providers>{children}</Providers>
       </body>
     </html>

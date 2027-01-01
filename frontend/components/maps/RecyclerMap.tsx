@@ -76,7 +76,7 @@ export function RecyclerMap({
     // Origin Construction Site A pin
     const siteIcon = L.divIcon({
       className: "circuit-map-pin",
-      html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:#C44A2D;border:2.5px solid #FCFBF8;box-shadow:0 4px 12px rgba(30,29,26,0.3);color:#FCFBF8;font-family:monospace;font-size:11px;font-weight:700;">A</div>`,
+      html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:3px;background:#C25229;border:2px solid #FAF8F4;box-shadow:0 4px 12px rgba(20,22,20,0.35);color:#FAF8F4;font-family:monospace;font-size:11px;font-weight:700;">S</div>`,
       iconSize: [30, 30],
       iconAnchor: [15, 15],
     });
@@ -84,9 +84,9 @@ export function RecyclerMap({
     L.marker(SITE_A_CENTER, { icon: siteIcon })
       .bindPopup(
         `<div style="min-width:170px">
-          <div style="font-family:monospace;font-size:9px;text-transform:uppercase;color:#736D62;">Origin Site</div>
-          <div style="font-weight:700;font-size:13px;color:#1E1D1A;margin:2px 0;">Site A — Harbourview</div>
-          <div style="font-size:11px;color:#4A463F;">19.25 t segmented C&amp;D ready</div>
+          <div style="font-family:monospace;font-size:9px;text-transform:uppercase;color:var(--c-stone);">Origin Construction Site</div>
+          <div style="font-weight:700;font-size:13px;color:var(--c-basalt);margin:2px 0;">Site A — Harbourview</div>
+          <div style="font-size:11px;color:var(--c-mortar);">19.25 t assessed C&amp;D ready</div>
         </div>`
       )
       .addTo(group);
@@ -103,10 +103,10 @@ export function RecyclerMap({
 
       const marker = L.marker([rec.lat, rec.lng], { icon }).bindPopup(
         `<div style="min-width:190px">
-          <div style="font-family:monospace;font-size:9px;text-transform:uppercase;color:#285643;">Certified Recycler · ${rec.distanceKm.toFixed(1)} km</div>
-          <div style="font-weight:700;font-size:13px;color:#1E1D1A;margin:2px 0;">${rec.name}</div>
-          <div style="font-size:11px;color:#4A463F;">Accepts: ${rec.acceptedMaterials.map((m) => MATERIAL_CATALOG[m].shortLabel).join(", ")}</div>
-          <div style="font-family:monospace;font-size:10px;color:#736D62;margin-top:4px;">Capacity: ${rec.availableCapacityTonnes} t free · $${rec.gateFeePerTonneUsd}/t</div>
+          <div style="font-family:monospace;font-size:9px;text-transform:uppercase;color:var(--c-moss);">Certified Recycler · ${rec.distanceKm.toFixed(1)} km</div>
+          <div style="font-weight:700;font-size:13px;color:var(--c-basalt);margin:2px 0;">${rec.name}</div>
+          <div style="font-size:11px;color:var(--c-mortar);">Accepts: ${rec.acceptedMaterials.map((m) => MATERIAL_CATALOG[m].shortLabel).join(", ")}</div>
+          <div style="font-family:monospace;font-size:10px;color:var(--c-stone);margin-top:4px;">Capacity: ${rec.availableCapacityTonnes} t free · $${rec.gateFeePerTonneUsd}/t</div>
         </div>`
       );
       marker.on("click", () => onSelectRecycler(rec.id));
@@ -135,9 +135,9 @@ export function RecyclerMap({
       L.marker([proj.lat, proj.lng], { icon })
         .bindPopup(
           `<div style="min-width:180px">
-            <div style="font-family:monospace;font-size:9px;text-transform:uppercase;color:#8C5E12;">Demand Project · ${proj.distanceKm.toFixed(1)} km</div>
-            <div style="font-weight:700;font-size:13px;color:#1E1D1A;margin:2px 0;">${proj.name}</div>
-            <div style="font-size:11px;color:#4A463F;">Needs ${proj.neededTonnes} t ${MATERIAL_CATALOG[proj.materialClass].shortLabel}</div>
+            <div style="font-family:monospace;font-size:9px;text-transform:uppercase;color:var(--c-ochre-text);">Buyer Demand Site · ${proj.distanceKm.toFixed(1)} km</div>
+            <div style="font-weight:700;font-size:13px;color:var(--c-basalt);margin:2px 0;">${proj.name}</div>
+            <div style="font-size:11px;color:var(--c-mortar);">Needs ${proj.neededTonnes} t ${MATERIAL_CATALOG[proj.materialClass].shortLabel}</div>
           </div>`
         )
         .addTo(group);
@@ -147,7 +147,7 @@ export function RecyclerMap({
   return (
     <div
       ref={containerRef}
-      className="h-[460px] lg:h-[540px] w-full rounded-xl overflow-hidden border border-rule-strong shadow-[var(--shadow-paper)]"
+      className="h-[460px] lg:h-[540px] w-full rounded-[3px] overflow-hidden border border-rule-strong"
     />
   );
 }

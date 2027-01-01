@@ -17,7 +17,7 @@ export default function ProfilePage() {
 
       <Card className="p-6 space-y-4">
         <div className="flex items-center gap-4">
-          <div className="h-14 w-14 rounded-full bg-moss text-alabaster font-mono text-lg font-semibold flex items-center justify-center">
+          <div className="h-14 w-14 rounded-[3px] bg-moss-solid text-on-solid font-mono text-lg font-semibold flex items-center justify-center">
             {user.avatarInitials}
           </div>
           <div>

@@ -9,16 +9,29 @@ export function formatTonnes(value: number, decimals = 1): string {
   return `${value.toFixed(decimals)} t`;
 }
 
-export function formatNumber(value: number): string {
-  return new Intl.NumberFormat("en-US").format(value);
+export function formatINR(value: number): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(value);
 }
 
+export function formatNumber(value: number): string {
+  return new Intl.NumberFormat("en-IN").format(value);
+}
+
+/**
+ * Indian date format: DD/MM/YYYY
+ */
 export function formatDate(iso: string): string {
-  return new Intl.DateTimeFormat("en-GB", {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return new Intl.DateTimeFormat("en-IN", {
     day: "2-digit",
-    month: "short",
+    month: "2-digit",
     year: "numeric",
-  }).format(new Date(iso));
+  }).format(d);
 }
 
 export function formatRelativeTime(iso: string): string {

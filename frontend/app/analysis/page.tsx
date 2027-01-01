@@ -191,14 +191,13 @@ export default function AnalysisStudioPage() {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-rule">
         <div className="space-y-2">
-          <Eyebrow index="02">AI Analysis Studio</Eyebrow>
+          <Eyebrow index="02">Material Assessment</Eyebrow>
           <h1 className="font-serif text-3xl sm:text-4xl tracking-[-0.025em] text-basalt">
-            Segmentation &amp; Calibration Workbench
+            Inspect Material &amp; Volumetric Calibration
           </h1>
           <p className="text-sm text-mortar max-w-2xl">
-            Inspect YOLOv8-seg instance polygons, manually override misclassified
-            or low-confidence regions, and calibrate real pile volume using a
-            known field reference.
+            Inspect waste pile segmentation masks, correct low-confidence regions
+            manually, and verify reference-based volume and weight ranges before listing.
           </p>
         </div>
 
@@ -206,7 +205,7 @@ export default function AnalysisStudioPage() {
           <input
             ref={fileRef}
             type="file"
-            accept="image/*"
+            accept="image/*,video/*"
             onChange={handleFileUpload}
             className="hidden"
           />
@@ -216,14 +215,38 @@ export default function AnalysisStudioPage() {
             onClick={() => fileRef.current?.click()}
           >
             <Upload className="h-3.5 w-3.5" />
-            Upload Photo
+            Inspect Photo / Video
           </Button>
           <Button variant="terracotta" size="sm" onClick={triggerScan}>
             <Sparkles className="h-3.5 w-3.5" />
-            Re-run Inference
+            Analyze Waste
           </Button>
         </div>
       </div>
+
+      {/* Industrial Inspection Dropzone Strip */}
+      <button
+        type="button"
+        onClick={() => fileRef.current?.click()}
+        className="w-full corner-ticks rounded-[3px] border border-dashed border-rule-strong bg-limestone/45 hover:bg-limestone/80 hover:border-moss px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-left transition-colors cursor-pointer"
+      >
+        <div className="flex items-center gap-3.5">
+          <div className="h-10 w-10 rounded-[2px] border border-rule-strong bg-alabaster flex items-center justify-center text-moss shrink-0">
+            <ScanEye className="h-5 w-5" />
+          </div>
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.12em] font-semibold text-basalt">
+              Inspect Material — Drop Site Photo or Walkthrough Video
+            </div>
+            <div className="text-xs text-mortar mt-0.5">
+              Include a 60×60 cm marker, 2.0 m range pole, or enter L×W×H dimensions for calibrated tonnage.
+            </div>
+          </div>
+        </div>
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-moss border border-moss/35 bg-moss-soft px-2.5 py-1 rounded-[2px] shrink-0">
+          Select File
+        </span>
+      </button>
 
       {/* Published toast */}
       <AnimatePresence>
@@ -431,7 +454,7 @@ export default function AnalysisStudioPage() {
               </div>
 
               {selectedDet.materialClass === "unknown" && (
-                <div className="flex gap-2.5 rounded-lg border border-ochre/40 bg-ochre-soft/75 p-3 text-xs text-[#734E10]">
+                <div className="flex gap-2.5 rounded-[2px] border border-ochre/40 bg-ochre-soft/75 p-3 text-xs text-ochre-text">
                   <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                   <span>
                     Held below confidence threshold (0.55). Rather than forcing
@@ -526,7 +549,7 @@ export default function AnalysisStudioPage() {
               <select
                 value={shape}
                 onChange={(e) => setShape(e.target.value as PileGeometryShape)}
-                className="h-9 w-full rounded-lg border border-rule-strong bg-alabaster px-3 text-xs text-basalt focus:border-moss focus:outline-none"
+                className="h-9 w-full rounded-[3px] border border-rule-strong bg-paper px-3 text-xs text-basalt focus:border-moss focus:outline-none"
               >
                 {(Object.keys(SHAPE_FACTORS) as PileGeometryShape[]).map((k) => (
                   <option key={k} value={k}>
@@ -541,7 +564,7 @@ export default function AnalysisStudioPage() {
               <select
                 value={calibration}
                 onChange={(e) => setCalibration(e.target.value as CalibrationMethod)}
-                className="h-9 w-full rounded-lg border border-rule-strong bg-alabaster px-3 text-xs text-basalt focus:border-moss focus:outline-none"
+                className="h-9 w-full rounded-[3px] border border-rule-strong bg-paper px-3 text-xs text-basalt focus:border-moss focus:outline-none"
               >
                 {(Object.keys(CALIBRATION_UNCERTAINTY) as CalibrationMethod[]).map(
                   (c) => (
